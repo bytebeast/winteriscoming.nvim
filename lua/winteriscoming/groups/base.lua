@@ -35,6 +35,8 @@ function M.get(c, opts)
     CursorIM                    = { fg = c.bg, bg = c.blue },
     TermCursor                  = { fg = c.bg, bg = c.blue },
     TermCursorNC                = { fg = c.bg, bg = c.fg_muted },
+    -- teal, not blue or the accent: blue is Cursor, and amber/cream accents match CurSearch
+    MCursor                     = { fg = c.on_accent, bg = c.teal },
     CursorLine                  = { bg = c.bg_highlight },
     CursorColumn                = { bg = c.bg_highlight },
     ColorColumn                 = { bg = c.bg_dark },
@@ -100,6 +102,8 @@ function M.get(c, opts)
                                     or { fg = c.fg_muted, bg = c.bg_statusline },
     StatusLineTerm              = "StatusLine",
     StatusLineTermNC            = "StatusLineNC",
+    -- most accents sit under 4.5:1 on Light's statusline
+    StatusLineRemote            = { fg = Util.ensure_contrast(c.accent, c.bg_statusline, 4.5, c.fg), bg = c.bg_statusline, bold = true },
     TabLine                     = { fg = c.fg_muted, bg = c.bg_dark }, -- tab.inactive
     TabLineFill                 = { bg = opts.transparent and c.none or c.bg_darker },
     TabLineSel                  = { fg = c.fg_light, bg = c.bg_widget, bold = true }, -- tab.active
