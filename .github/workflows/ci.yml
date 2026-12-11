@@ -16,7 +16,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        version: [stable, nightly]
+        version: [v0.12.7, stable, nightly]
     steps:
       - uses: actions/checkout@v4
         with:

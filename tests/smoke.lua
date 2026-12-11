@@ -463,6 +463,22 @@ check(
   "accent: lualine"
 )
 
+-- Nvim 0.13 defaults link StatusLineRemote to DiffAdd (a diff tint in the
+-- statusline) and MCursor to CurSearch (extra cursors look like a search match).
+for _, style in ipairs(styles) do
+  for _, accent in ipairs(require("winteriscoming.config").accents) do
+    wic.setup({ cache = false, accent = accent })
+    vim.cmd.colorscheme("winteriscoming-" .. style)
+    local where = style .. "/" .. accent
+    local remote, bg = hl("StatusLineRemote"), hl("StatusLine").bg
+    check(remote.bg == bg, where .. ": hostname sits on the statusline")
+    local ratio = Util.contrast(("#%06x"):format(remote.fg), ("#%06x"):format(bg))
+    check(ratio >= 4.5, ("%s: hostname text %.2f"):format(where, ratio))
+    local mc = hl("MCursor").bg
+    check(mc and mc ~= hl("CurSearch").bg and mc ~= hl("Cursor").bg, where .. ": multicursor stands apart")
+  end
+end
+
 -- rainbow: dimmed keeps hue at lower contrast, mono drops hue
 for _, style in ipairs(styles) do
   local vivid = colors(style)
