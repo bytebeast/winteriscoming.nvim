@@ -1,6 +1,6 @@
 local M = {}
 
-M.version = "1.2.1"
+M.version = "1.3.0"
 
 M.styles = { "blue", "black", "light" }
 

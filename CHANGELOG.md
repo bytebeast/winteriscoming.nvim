@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.3.0 (2026-12-11)
+
+### Features
+
+- **editor**: theme Nvim 0.13 StatusLineRemote and MCursor
+
 ## v1.2.1 (2026-11-21)
 
 ### Bug Fixes
